@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Automação recebimento e custódia",
+  "version": "1.0.1",
+  "description": "Automação de transferência de monitoramento Jall para baixa no Pegasus.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://old.jall.com.br/*",
+    "https://pegasus.flashpegasus.com.br/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Automação recebimento e custódia"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://old.jall.com.br/*monitoracao_courier_lista.do*"
+      ],
+      "js": [
+        "content_jall.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://pegasus.flashpegasus.com.br/*Listas/baixarLista.xhtml*",
+        "https://pegasus.flashpegasus.com.br/*listas/baixarLista.xhtml*",
+        "https://pegasus.flashpegasus.com.br/*listas/criarLista.xhtml*",
+        "https://pegasus.flashpegasus.com.br/*custodia/adicionarObjetoCustodia.xhtml*",
+        "https://pegasus.flashpegasus.com.br/*Custodia/adicionarObjetoCustodia.xhtml*"
+      ],
+      "js": [
+        "content_pegasus.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {}
+}
